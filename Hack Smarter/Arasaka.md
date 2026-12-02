@@ -1,5 +1,3 @@
-# Arasaka
-
 # **Scenario**
 
 You are a member of the Hack Smarter Red Team. This penetration test will operate under an assumed breach scenario, starting with valid credentials for a standard domain user, `faraday`.

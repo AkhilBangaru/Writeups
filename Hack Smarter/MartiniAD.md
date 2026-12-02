@@ -1,5 +1,3 @@
-# MartiniAD
-
 # Enumeration
 
 ## rustscan
