@@ -431,13 +431,9 @@ Session completed
 
 ![pwsafe login](Kitsune/image.png)
 
-pwsafe login
-
 - we find 3 creds
 
 ![pwsafe creds](Kitsune/image%201.png)
-
-pwsafe creds
 
 # Access as ranch
 
@@ -492,8 +488,6 @@ INFO: Done in 01M 08S
 ```
 
 ![Domain Users of kitsune.local](Kitsune/image%202.png)
-
-Domain Users of kitsune.local
 
 - we mark the user `ranch` as owned
 - but we couldn’t find any interesting relationships from `ranch`
@@ -676,8 +670,6 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 
 ![HelpDesk group has generic all perms over schlop](Kitsune/image%203.png)
 
-HelpDesk group has generic all perms over schlop
-
 - we change the password of the user `schlop` with our user `ranch` which has perms from `helpdesk` group
 - we use kerberos authentication to perform this action
 
@@ -757,8 +749,6 @@ Mode                 LastWriteTime         Length Name
 
 ![pebble member of IT group has ReadGSMSPassword perms over the user svc_gmsa$](Kitsune/image%204.png)
 
-pebble member of IT group has ReadGSMSPassword perms over the user svc_gmsa$
-
 - The user `pebble` is member of `IT` group which has `ReadGMSAPassword` perms on the user `svc_gmsa$`
 - we use `nxc` to get the ntlm hash of the user `svc_gmsa$`
 
@@ -771,8 +761,6 @@ LDAP        10.1.153.9      389    DC01             Account: svc_gmsa$          
 ```
 
 ![svc_gmsa$ is a member of Backup Operators](Kitsune/image%205.png)
-
-svc_gmsa$ is a member of Backup Operators
 
 - we use nxc module `backup_operator` to get `sam` of the system
 
@@ -906,5 +894,3 @@ impacket-secretsdump kitsne.local/Administrator@10.1.153.9 -hashes <REDACTED>
 ```
 
 ![secretsdump](Kitsune/image%206.png)
-
-secretsdump
