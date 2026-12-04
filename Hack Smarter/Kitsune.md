@@ -678,7 +678,7 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 [+] Password changed successfully!
 ```
 
-## User.txt
+### user.txt
 
 - we login using `evil-winrm` as the user `schlop` with our password we set `password`
 
