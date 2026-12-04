@@ -1,5 +1,3 @@
-# Kitsune
-
 # Enumeration
 
 ## Nmap
