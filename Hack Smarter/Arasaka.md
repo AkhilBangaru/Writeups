@@ -581,8 +581,6 @@ INFO: Done in 01M 01S
 
 ![alt.svc has genericall perms over yorinobu](Arasaka/image.png)
 
-alt.svc has genericall perms over yorinobu
-
 ### BloodyAD
 
 ```
@@ -593,8 +591,6 @@ alt.svc has genericall perms over yorinobu
 - Now go to `bloodhound` and check about the user `yorinobu`
 
 ![yorinobu has generic all perms over soulkiller.svc](Arasaka/image%201.png)
-
-yorinobu has generic all perms over soulkiller.svc
 
 - For this we could use bloodyad again but idk why it didn’t work for me so i have done targetedKerberoast
 
@@ -891,8 +887,6 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 - so we look for another administrator for the DC
 
 ![All the domain admins in hacksmarter.local domain](Arasaka/image%202.png)
-
-All the domain admins in hacksmarter.local domain
 
 - We find the user `the_emperor` as an adminstrator on DC
 - Now we request the `.pfx` file for the user `the_emperor`
