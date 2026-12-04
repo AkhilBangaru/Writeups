@@ -10,3 +10,12 @@
 - tag: active-directory
   label: Active Directory
   color: violet
+- tag: psafe
+  label: Psafe
+  color: cyan
+- tag: esc-13
+  label: Esc-13
+  color: red
+- tag: gmsa
+  label: Gmsa
+  color: yellow

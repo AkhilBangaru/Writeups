@@ -1,4 +1,19 @@
+---
+description: >-
+  You have been hired to perform an internal pentest against the client's Domain
+  Controller. Your task is to identify all vulnerabilities and (if possible)
+  fully compromise the Domain.
+tags:
+  - smb
+  - psafe
+  - esc-13
+  - gmsa
+  - active-directory
+---
+
 # Kitsune
+
+{% embed url="https://www.hacksmarter.org/courses/18750016-6295-476e-a697-50d7f892ccb8/" %}
 
 ## Enumeration
 
