@@ -25,7 +25,7 @@ Nmap done: 1 IP address (1 host up) scanned in 131.68 seconds
 
 Website ( creative.thm ) :
 
-![Creative.thm](Creative/image.png)
+![Creative.thm](../../.gitbook/assets/image.png)
 
 Vhost Enumeration :
 
@@ -68,13 +68,13 @@ we find `beta.creative.thm`
 
 beta.creative.thm :
 
-![beta.creative.thm](Creative/image%201.png)
+![beta.creative.thm](<../../.gitbook/assets/image 1 (2).png>)
 
 SSRF :
 
 we try the url `http://127.0.1`
 
-![http://127.0.1](Creative/image%202.png)
+![http://127.0.1](<../../.gitbook/assets/image 2 (2).png>)
 
 we can see the website
 
@@ -119,17 +119,17 @@ ________________________________________________
 
 we find the port `1337` :
 
-![http://127.0.1:1337](Creative/image%203.png)
+![http://127.0.1:1337](<../../.gitbook/assets/image 3 (1).png>)
 
-we find it shows the root ( / ) directory of the system 
+we find it shows the root ( / ) directory of the system
 
-we get the `id_rsa` file of the user `saad` 
+we get the `id_rsa` file of the user `saad`
 
-![id_rsa](Creative/image%204.png)
+![id\_rsa](<../../.gitbook/assets/image 4 (1).png>)
 
-we ssh into the user `saad` but we see we need a passphrase for ssh 
+we ssh into the user `saad` but we see we need a passphrase for ssh
 
-we use `john` to crack the passphrase  
+we use `john` to crack the passphrase
 
 ```markdown
 ssh2john id_rsa > hash.txt
@@ -148,9 +148,9 @@ Session completed.
 
 we get the user flag ( we can get via the ssrf before or via ssh now:
 
-![user flag](Creative/image%205.png)
+![user flag](<../../.gitbook/assets/image 5 (2).png>)
 
-we find the password of the saad in .bash_history file :
+we find the password of the saad in .bash\_history file :
 
 ```markdown
 saad@ip-10-49-176-228:~$ cat .bash_history 
@@ -201,7 +201,7 @@ User saad may run the following commands on ip-10-49-176-228:
     (root) /usr/bin/ping
 ```
 
-we get can root from doing LD_PRELOAD Esc :
+we get can root from doing LD\_PRELOAD Esc :
 
 we create a file `root.c` which contains :
 
@@ -233,4 +233,4 @@ sudo LD_PRELOAD=/home/saad/root.so /usr/bin/ping
 
 we get the root flag :
 
-![root flag](Creative/image%206.png)
+![root flag](<../../.gitbook/assets/image 6 (2).png>)

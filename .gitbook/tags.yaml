@@ -1,0 +1,9 @@
+- tag: smb
+  label: SMB
+  color: purple
+- tag: kerberoasting
+  label: Kerberoasting
+  color: green
+- tag: password-reuse
+  label: Password Reuse
+  color: orange

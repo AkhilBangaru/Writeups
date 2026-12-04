@@ -128,19 +128,19 @@ Website :
 
 1. [http://10.49.137.110/](http://10.49.137.110/)
 
-![image.png](image.png)
+![image.png](<../../.gitbook/assets/image (3).png>)
 
 1. [http://10.49.137.110/instructions.txt](http://10.49.137.110/instructions.txt)
 
-![image.png](image%201.png)
+![image.png](<../../.gitbook/assets/image 1 (3).png>)
 
 1. [http://10.49.137.110/hidden/](http://10.49.137.110/hidden/) (no use just to derail)
 
-![image.png](image%202.png)
+![image.png](<../../.gitbook/assets/image 2 (3).png>)
 
 1. [http://10.49.137.110/whatever/](http://10.49.137.110/whatever/)
 
-![image.png](image%203.png)
+![image.png](<../../.gitbook/assets/image 3 (2).png>)
 
 we are not able to run commands until the value of the command executer mode changed to 1
 
@@ -156,7 +156,7 @@ runcheck:CTF_script_cave_changeme
 
 Q1:What is the default password for mysql
 
-Answer : CTF_script_cave_changeme
+Answer : CTF\_script\_cave\_changeme
 
 we login in :
 
@@ -224,7 +224,7 @@ Answer : run
 
 Now we can run commands :
 
-![image.png](image%204.png)
+![image.png](<../../.gitbook/assets/image 4 (3).png>)
 
 we can see we are www-data
 
@@ -753,7 +753,7 @@ output :
 /home/adam/.profile
 ```
 
-we see this /home/adam/Desktop/.archive/to_my_best_friend_adam.txt :
+we see this /home/adam/Desktop/.archive/to\_my\_best\_friend\_adam.txt :
 
 ```jsx
 cat /home/adam/Desktop/.archive/to_my_best_friend_adam.txt
@@ -768,7 +768,7 @@ https://www.google.com/maps/@68.5090469,27.481808,3a,75y,313.8h,103.6t/data=!3m6
 
 we go to that link :
 
-![image.png](image%205.png)
+![image.png](<../../.gitbook/assets/image 5 (4).png>)
 
 we use northernlights as the password
 
@@ -874,7 +874,7 @@ id
 uid=0(root) gid=0(root) groups=0(root)
 ```
 
-Q6.root.txt 
+Q6.root.txt
 
 Answer : thm{ad23b9c63602960371b50c7a697265db}
 
