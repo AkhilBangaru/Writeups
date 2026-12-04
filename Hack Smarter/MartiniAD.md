@@ -7,6 +7,7 @@ tags:
   - smb
   - kerberoasting
   - password-reuse
+  - active-directory
 ---
 
 # MartiniAD

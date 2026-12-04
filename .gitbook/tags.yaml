@@ -7,3 +7,6 @@
 - tag: password-reuse
   label: Password Reuse
   color: orange
+- tag: active-directory
+  label: Active Directory
+  color: violet
