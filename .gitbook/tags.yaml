@@ -19,3 +19,9 @@
 - tag: gmsa
   label: Gmsa
   color: yellow
+- tag: esc-1
+  label: Esc - 1
+  color: cyan
+- tag: generic-all
+  label: Generic All
+  color: red
