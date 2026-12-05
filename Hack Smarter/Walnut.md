@@ -591,7 +591,7 @@ su - "$PARM1" -c "$PARM3" < /home/automation/.hidden/"$PARM2" > /home/automation
 * So what this script does is , It takes two arguments from the user 1st is `the user you want to run the 2nd argument as` the 2nd argument takes a `cmd` to be run
 * But the script also finds the md5 hash of the first argument which is `username` and pipes the input of the contents of the file `/home/automation/.hidden/md5(username)` and spits the output in `/home/automation/scripts/logs/username-date`
 * So when there is no `tty` to type password into , the file `/home/automation/.hidden/md5(username)` has the password of the user and the `su` cmd takes the password from that file
-* So now i try the user’s in the system
+* So now i try to find the user’s in the system
 
 ```bash
 automation@walnut:~/scripts$ cat /etc/passwd | cut -d ':' -f 1
