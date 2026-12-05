@@ -150,7 +150,7 @@ username=FUZZ
 
 ```
 
-* I run `ffuf` using the given `usernames.txt` file
+* I ran `ffuf` using the given `usernames.txt` file
 
 ## Finding Valid Username
 

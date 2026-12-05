@@ -249,7 +249,7 @@ Permission denied, please try again.
 
 ### Ldap
 
-* Note that this is `openldap` not `microsoft ldap` which is used in `Active Directory` both has different syntax
+> Note that this is `openldap` not `microsoft ldap` which is used in `Active Directory` both has different syntax
 
 ```
 ldapsearch -x -H ldap://10.1.1.121 -D "uid=larryburns,ou=people,dc=walnut,dc=local" -w 'IloveMontgommery!' -b "dc=walnut,dc=local"

