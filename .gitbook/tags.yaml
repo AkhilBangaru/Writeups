@@ -25,3 +25,12 @@
 - tag: generic-all
   label: Generic All
   color: red
+- tag: bash
+  label: Bash
+  color: red
+- tag: nfs
+  label: NFS
+  color: green
+- tag: ldap
+  label: LDAP
+  color: orange
