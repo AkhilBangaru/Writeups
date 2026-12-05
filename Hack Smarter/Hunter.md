@@ -152,7 +152,7 @@ username=FUZZ
 
 * I run `ffuf` using the given `usernames.txt` file
 
-## Find Valid Username
+## Finding Valid Username
 
 ```
 ffuf -request request -request-proto http -w usernames.txt -ft '<500'
