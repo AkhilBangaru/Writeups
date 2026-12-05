@@ -367,10 +367,12 @@ result: 0 Success
 
 * Here we find two Credentials
 
-1. automation:
-2. larryburns:e1NTSEF9amdUN0V4SEtocDVDQm92clBaYzhMYkJiNXVwK1JNcUI
+```
+automation:<REDACTED>
+larryburns:e1NTSEF9amdUN0V4SEtocDVDQm92clBaYzhMYkJiNXVwK1JNcUI
+```
 
-* But we already have creds for larryburns anyway it looks like base64 encoded
+* But we already have creds for larryburns , anyway it looks like base64 encoded
 
 ```
 echo "e1NTSEF9amdUN0V4SEtocDVDQm92clBaYzhMYkJiNXVwK1JNcUI=" | base64 -d
