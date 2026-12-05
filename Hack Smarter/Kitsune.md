@@ -764,7 +764,7 @@ Mode                 LastWriteTime         Length Name
 
 ## Access as svc\_gmsa$
 
-![pebble member of IT group has ReadGSMSPassword perms over the user svc\_gmsa$](<../.gitbook/assets/image 4 (6).png>)
+![pebble member of IT group has ReadGSMSPassword perms over the user svc\_gmsa$](<../.gitbook/assets/Screenshot From 2026-12-06 00-17-18.png>)
 
 * The user `pebble` is member of `IT` group which has `ReadGMSAPassword` perms on the user `svc_gmsa$`
 * we use `nxc` to get the ntlm hash of the user `svc_gmsa$`
