@@ -462,7 +462,7 @@ Stopped: Sat Dec  5 14:39:04 2026
 
 ```
 
-* But i was not able to since we already know the password
+* But i was not able to , since we already know the password i didn't waste any more time to crack it
 
 ### NFS
 
