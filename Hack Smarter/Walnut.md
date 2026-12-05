@@ -535,10 +535,11 @@ smb: \> exit
 ```
 
 * After connecting to the share `automation` we see that it is the home folder of the user `automation`
-* I grabbed the user’s `id_rsa` to connect via `SSh`
-* First fix the permissions over the `id_rsa` file
+* I grabbed the user’s `id_rsa` to connect via `SSH`
 
 #### user.txt
+
+* First fix the permissions over the `id_rsa` file
 
 ```
 └─# chmod 600 id_rsa
