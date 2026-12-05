@@ -1,5 +1,5 @@
 ---
-description: A easy active directory box
+description: An easy active directory box
 tags:
   - smb
   - asrep-roasting
@@ -8,7 +8,7 @@ tags:
 
 # ShadowGate
 
-{% embed url="https://www.hacksmarter.org/courses/e7586073-d447-41db-8f8e-6bd22576556d/take/shadowgate#user-content-objective" %}
+{% embed url="https://www.hacksmarter.org/courses/e7586073-d447-41db-8f8e-6bd22576556d/" %}
 
 ## Objective
 
