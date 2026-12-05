@@ -546,6 +546,8 @@ result: 0 Success
 # numEntries: 1
 ```
 
+* We got nothing from `LDAP`
+
 ### SMB
 
 * We try to enumerate `shares` and `users`
