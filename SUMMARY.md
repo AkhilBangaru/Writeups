@@ -5,6 +5,7 @@
   * [Arasaka](<Hack Smarter/Arasaka.md>)
   * [Kitsune](<Hack Smarter/Kitsune.md>)
   * [MartiniAD](<Hack Smarter/MartiniAD.md>)
+  * [Walnut](<Hack Smarter/Walnut.md>)
 * [Tryhackme](tryhackme/README.md)
   * [Creative](tryhackme/creative/README.md)
     * [Creative](Tryhackme/Creative/Creative.md)
