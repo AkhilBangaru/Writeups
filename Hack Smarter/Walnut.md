@@ -1,5 +1,3 @@
-# Walnut
-
 # Enumeration
 
 ## Rustscan
