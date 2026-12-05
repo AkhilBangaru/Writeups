@@ -40,3 +40,12 @@
 - tag: ffuf
   label: FFUF
   color: yellow
+- tag: asrep-roasting
+  label: Asrep Roasting
+  color: red
+- tag: rpc
+  label: RPC
+  color: blue
+- tag: esc-8
+  label: Esc - 8
+  color: green
