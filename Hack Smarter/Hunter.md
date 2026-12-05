@@ -1,12 +1,21 @@
+---
+description: we need to find a valid username on a website
+tags:
+  - web
+  - ffuf
+---
+
 # Hunter
 
-# Objective
+{% embed url="https://www.hacksmarter.org/courses/19723a54-6e4b-410e-b9e3-371f702e0f5c/" %}
+
+## Objective
 
 You are an operator for the **Hack Smarter Red Team**, currently conducting a black-box assessment on a client's external login portal. As part of the initial reconnaissance phase, our OSINT analysts have compiled a list of potential usernames.
 
 You need to identify which one is a valid username for the web application.
 
-# Enumeration
+## Enumeration
 
 ```
 └─# rustscan -a 10.0.23.101 -- -sC -sV -Pn -oA Nmap/
@@ -85,45 +94,37 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 Services : `SSH , HTTP`
 
-# Website
+### Website
 
 ```
 http://10.0.23.101/
 ```
 
-![Website home page](Hunter/image.png)
-
-Website home page
+![Website home page](<../.gitbook/assets/image (9).png>)
 
 ```
 http://10.0.23.101/reset
 ```
 
-![Password Reset Page](Hunter/image%201.png)
+![Password Reset Page](<../.gitbook/assets/image 1 (8).png>)
 
-Password Reset Page
+* Since we are tasked to find a `valid username` we could use `password reset page` to find the `valid username`
+* First let’s enter wrong username we know `test` to see the website reponse
 
-- Since we are tasked to find a `valid username` we could use `password reset page` to find the `valid username`
-- First let’s enter wrong username we know `test` to see the website reponse
+![Testing password reset](<../.gitbook/assets/image 2 (8).png>)
 
-![Testing password reset](Hunter/image%202.png)
-
-Testing password reset
-
-- Since every user name whether it is `valid` or `invalid` gives the same response we can’t use `word` or `size` based filters
+* Since every user name whether it is `valid` or `invalid` gives the same response we can’t use `word` or `size` based filters
 
 ```
 If an account matches that username, a reset link has been sent to the email on file.
 ```
 
-- So we use `response time` as a filter because `password reset` on a valid user takes time since it has to `perform multiple actions` on the `backend`
-- I open `burp` to copy the reset request and create a `request` file and supply that to `ffuf`
+* So we use `response time` as a filter because `password reset` on a valid user takes time since it has to `perform multiple actions` on the `backend`
+* I open `burp` to copy the reset request and create a `request` file and supply that to `ffuf`
 
-![Password reset request on burp](Hunter/image%203.png)
+![Password reset request on burp](<../.gitbook/assets/image 3 (7).png>)
 
-Password reset request on burp
-
-- I replace the username `test` with `FUZZ` to make `ffuf` fuzz that paramter
+* I replace the username `test` with `FUZZ` to make `ffuf` fuzz that paramter
 
 ```
 cat request
@@ -149,7 +150,9 @@ username=FUZZ
 
 ```
 
-- I run `ffuf` using the given `usernames.txt` file
+* I run `ffuf` using the given `usernames.txt` file
+
+## Find Valid Username
 
 ```
 ffuf -request request -request-proto http -w usernames.txt -ft '<500'
@@ -196,4 +199,4 @@ ________________________________________________
 
 ```
 
-- We found our valid user
+* We found our valid user

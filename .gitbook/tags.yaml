@@ -34,3 +34,9 @@
 - tag: ldap
   label: LDAP
   color: orange
+- tag: web
+  label: Web
+  color: pink
+- tag: ffuf
+  label: FFUF
+  color: yellow
