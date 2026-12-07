@@ -49,3 +49,9 @@
 - tag: esc-8
   label: Esc - 8
   color: green
+- tag: forcepasswordchange
+  label: ForcePasswordChange
+  color: yellow
+- tag: pdf
+  label: PDF
+  color: orange
