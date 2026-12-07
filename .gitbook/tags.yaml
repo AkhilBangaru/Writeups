@@ -55,3 +55,6 @@
 - tag: pdf
   label: PDF
   color: orange
+- tag: generic-write
+  label: Generic Write
+  color: violet

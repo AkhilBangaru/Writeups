@@ -4,6 +4,7 @@ tags:
   - smb
   - asrep-roasting
   - esc-8
+  - generic-write
 ---
 
 # ShadowGate
