@@ -874,7 +874,7 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 
 {% embed url="https://github.com/ly4k/Certipy/issues/342" %}
 
-* The workaround is you completely skip `certpy-ad` relay and use `impacket-ntlmrelayx` or add this paramter \`-subject 'CN=DC01.shadow.gate\`\`
+* The workaround is you completely skip `certpy-ad` relay and use `impacket-ntlmrelayx` or add this paramter `-subject 'CN=DC01.shadow.gate'`
 
 {% embed url="https://github.com/ly4k/Certipy/pull/366" %}
 
