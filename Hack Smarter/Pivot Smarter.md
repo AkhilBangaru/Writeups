@@ -1,33 +1,42 @@
+---
+description: Pivoting Lab
+tags:
+  - chisel
+  - ffuf
+---
+
 # Pivot Smarter
 
-# Objective
+{% embed url="https://www.hacksmarter.org/courses/f55c9746-5ea7-4da6-bfcf-6ac6e21b2921/" %}
+
+## Objective
 
 You're a penetration tester on the Hack Smarter Red Team. During the engagement, you have discovered credentials for a web server but your attack machine does NOT have direct access to port 80 on the web server.
 
-## Your goal:
+### Your goal:
 
 1. Connect to the Windows Server.
 2. Use the Windows Server as a pivot point to access the web server.
 3. Discover the login for the web server.
 4. Log in to demonstrate impact (and retrieve the flag).
 
-### **Windows Server - Credentials**
+#### **Windows Server - Credentials**
 
 ```
 j.smith
 HackSmarter123
 ```
 
-### **Web Server - Credentials**
+#### **Web Server - Credentials**
 
 ```
 t.ramsbey
 HackSmarter123321123
 ```
 
-# Enumeration
+## Enumeration
 
-## Nmap
+### Nmap
 
 ```
 nmap 10.1.77.185 -T5
@@ -58,7 +67,7 @@ PORT      STATE    SERVICE
 28201/tcp filtered unknown
 ```
 
-# Shell as j.smith
+## Shell as j.smith
 
 ```
 nxs 10.1.77.185 -u j.smith -p HackSmarter123
@@ -81,7 +90,7 @@ nxs v0.4.7 10.1.77.185 · probe: 4/10 ports open · WMI, SMB, RDP, WINRM
   Scanning protocols ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:36 · 0:00:00
 ```
 
-[https://github.com/nicetrykiddo/nxs](https://github.com/nicetrykiddo/nxs)
+{% embed url="https://github.com/nicetrykiddo/nxs" %}
 
 ```
 evil-winrm -i 10.1.77.185 -u j.smith -p HackSmarter123
@@ -98,9 +107,9 @@ Info: Connection successful
 *Evil-WinRM* PS C:\Users\j.smith\Documents
 ```
 
-# Pivoting
+## Pivoting
 
-- I have uploaded chisel to `windows server`
+* I have uploaded chisel to `windows server`
 
 ```
 *Evil-WinRM* PS C:\Users\j.smith\Documents> dir
@@ -112,9 +121,9 @@ Mode                 LastWriteTime         Length Name
 -a----         12/8/2026   3:03 PM       11954176 chisel.exe
 ```
 
-## Prerequisites on attacking machine
+### Prerequisites on attacking machine
 
-- `chisel` works on port `1080` so we add the following to `/etc/prochains.conf`
+* `chisel` works on port `1080` so we add the following to `/etc/prochains.conf`
 
 ```
 socks5 127.0.0.1 1080
@@ -125,7 +134,7 @@ socks5 127.0.0.1 1080
 socks5 127.0.0.1 1080
 ```
 
-- Now i ran `chisel server` on the `pivoting host`
+* Now i ran `chisel server` on the `pivoting host`
 
 ```
 ./chisel server -p 1111 --socks5
@@ -139,7 +148,7 @@ chisel.exe : 2026/12/11 04:17:17 server: Fingerprint WM1lyd5rjzfX12bHzlk3YaCWQeB
 2026/12/11 04:17:17 server: Listening on http://0.0.0.0:11112026/12/11 04:17:24 server: session#1: Client version (1.13.0-0kali1) differs from server version (1.12.0)2026/12/11 04:17:24 server: session#1: Open (user=- addr=10.0.0.247:33226 remotes=127.0.0.1:1080:socks)
 ```
 
-- I also ran `chisel client` on the `attacking system`
+* I also ran `chisel client` on the `attacking system`
 
 ```
 chisel client 10.1.77.185:1111 socks
@@ -152,9 +161,9 @@ chisel client 10.1.77.185:1111 socks
 2026/12/11 09:47:24 client: Connected (Latency 407.973528ms)
 ```
 
-# Web Server
+## Web Server
 
-- I enumerated the `webserver` using `ffuf`
+* I enumerated the `webserver` using `ffuf`
 
 ```
 └─$ ffuf -u http://10.1.249.193/FUZZ -w /usr/share/wordlists/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-small.txt -e .html -x socks5://127.0.0.1:1080
@@ -186,19 +195,13 @@ login.html              [Status: 200, Size: 423, Words: 49, Lines: 6, Duration: 
 [WARN] Caught keyboard interrupt (Ctrl-C)
 ```
 
-- We find `/login.html`
-- I configured `firefox` to use `chisel socks5 proxy`
+* We find `/login.html`
+* I configured `firefox` to use `chisel socks5 proxy`
 
-![Configuring Proxy](Pivot%20Smarter/image.png)
+![Configuring Proxy](<../.gitbook/assets/image (12).png>)
 
-Configuring Proxy
+![Login portal](<../.gitbook/assets/image 1 (11).png>)
 
-![Login portal](Pivot%20Smarter/image%201.png)
+* We `login` with the given `creds`
 
-Login portal
-
-- We `login` with the given `creds`
-
-![Flag](Pivot%20Smarter/image%202.png)
-
-Flag
+![Flag](<../.gitbook/assets/image 2 (10).png>)

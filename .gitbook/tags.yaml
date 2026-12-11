@@ -58,3 +58,6 @@
 - tag: generic-write
   label: Generic Write
   color: violet
+- tag: chisel
+  label: Chisel
+  color: red
