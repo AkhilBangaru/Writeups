@@ -204,4 +204,4 @@ login.html              [Status: 200, Size: 423, Words: 49, Lines: 6, Duration: 
 
 * We `login` with the given `creds`
 
-![Flag](<../.gitbook/assets/image 2 (10).png>)
+![Flag](<../.gitbook/assets/Pasted image.png>)
