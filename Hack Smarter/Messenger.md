@@ -772,7 +772,7 @@ sern\svc_backup
 * We see that we have `SeBackupPrivilege` and `SeRestorePrivilege` privilage but those are disabled
 * We use the following to script to enable every privilege
 
-[Adjusting Token Privileges in PowerShell](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/)
+{% embed url="https://www.leeholmes.com/adjusting-token-privileges-in-powershell/" %}
 
 {% code title="EnableAllTokenPrivs.ps1 " lineNumbers="true" expandable="true" %}
 ```powershell
