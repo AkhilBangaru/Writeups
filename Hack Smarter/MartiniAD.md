@@ -374,3 +374,5 @@ SMB         10.0.21.38      445    DC01             [+] DRY.MARTINI.BARS\athena.
 ### Secretsdump
 
 ![Secretsdump](<../.gitbook/assets/image (7).png>)
+
+<figure><img src="../.gitbook/assets/image (19).png" alt=""><figcaption></figcaption></figure>

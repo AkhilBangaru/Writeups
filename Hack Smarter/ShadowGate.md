@@ -1035,3 +1035,5 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 [*] Successfully restored the old Key Credentials for 'bbrown'
 [*] NT hash for 'bbrown': <REDACTED>
 ```
+
+<figure><img src="../.gitbook/assets/image (16).png" alt=""><figcaption></figcaption></figure>

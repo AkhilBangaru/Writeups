@@ -995,3 +995,5 @@ Mode                 LastWriteTime         Length Name
 *Evil-WinRM* PS C:\Users\Administrator\Desktop> type root.txt
 <REDACTED>
 ```
+
+<figure><img src="../.gitbook/assets/image (21).png" alt=""><figcaption></figcaption></figure>

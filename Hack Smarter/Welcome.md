@@ -696,3 +696,5 @@ Info: Connection successful
 *Evil-WinRM* PS C:\Users\Administrator\Desktop> type root.txt
 <REDACTED>
 ```
+
+<figure><img src="../.gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
