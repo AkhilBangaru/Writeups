@@ -1158,3 +1158,5 @@ Info: Connection successful
 *Evil-WinRM* PS C:\Users\Administrator\Desktop> type root.txt
 <REDACTED>
 ```
+
+<figure><img src="../.gitbook/assets/challenge_lab_certificate.jpg" alt=""><figcaption></figcaption></figure>
