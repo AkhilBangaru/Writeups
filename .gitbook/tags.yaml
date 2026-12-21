@@ -61,3 +61,6 @@
 - tag: chisel
   label: Chisel
   color: red
+- tag: dcsync
+  label: DcSync
+  color: blue
