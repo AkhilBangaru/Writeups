@@ -1083,7 +1083,7 @@ Active Connections
   UDP    [::]:64126             *:*                                    1148
 ```
 
-* We see that those application ports are on `0.0.0.0` but we don’t find any from `rustscan` scans , maybe firewall is doing something here
+* We see that `Output Messenger Server` application ports are on `0.0.0.0` but we don’t find any from `rustscan` scans , maybe firewall is doing something here
 * Now since there is firewall blocking `incoming tarffic` i used `--reverse` in chisel to enstablish pivoting
 
 On `MSGSRV01`
