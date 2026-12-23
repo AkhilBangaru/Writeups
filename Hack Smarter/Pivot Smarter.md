@@ -1,5 +1,32 @@
 ---
 description: Pivoting Lab
+cover: ../.gitbook/assets/pivot_smarter-cover.png
+coverY: 57.11731843575419
+coverHeight: 346
+layout:
+  width: default
+  cover:
+    visible: true
+    size: full
+    mask: radial
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+  metadata:
+    visible: true
+  tags:
+    visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - chisel
   - ffuf

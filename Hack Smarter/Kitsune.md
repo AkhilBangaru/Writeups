@@ -3,6 +3,32 @@ description: >-
   You have been hired to perform an internal pentest against the client's Domain
   Controller. Your task is to identify all vulnerabilities and (if possible)
   fully compromise the Domain.
+cover: ../.gitbook/assets/kitsune-cover.png
+coverY: 0
+layout:
+  width: default
+  cover:
+    visible: true
+    size: full
+    mask: radial
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+  metadata:
+    visible: true
+  tags:
+    visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - smb
   - psafe

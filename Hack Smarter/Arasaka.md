@@ -1,5 +1,32 @@
 ---
 description: A cool Active Directory Box
+cover: ../.gitbook/assets/arasaka-cover.jpeg
+coverY: 267.8212290502793
+coverHeight: 203
+layout:
+  width: default
+  cover:
+    visible: true
+    size: full
+    mask: radial
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+  metadata:
+    visible: true
+  tags:
+    visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - esc-1
   - generic-all

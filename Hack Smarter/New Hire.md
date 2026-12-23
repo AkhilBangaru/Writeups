@@ -1,5 +1,31 @@
 ---
-description: OSCP-LK Easy Active Directory
+description: OSCP-LK Easy Active Directory Box
+cover: ../.gitbook/assets/new_hire-cover.png
+coverY: 0
+layout:
+  width: default
+  cover:
+    visible: true
+    size: full
+    mask: radial
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+  metadata:
+    visible: true
+  tags:
+    visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - active-directory
   - smb
