@@ -1,13 +1,13 @@
 ---
 description: Pivoting Lab
 cover: ../.gitbook/assets/pivot_smarter-cover.png
-coverY: 57.11731843575419
-coverHeight: 346
+coverY: 32.536312849162016
+coverHeight: 379
 layout:
   width: default
   cover:
     visible: true
-    size: full
+    size: hero
     mask: radial
   title:
     visible: true
