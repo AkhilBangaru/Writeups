@@ -7,9 +7,8 @@ tags:
   - keepass
   - pdf
   - godpotato
-  - tag: mssql
-    primary: true
   - ntlmreayx
+  - mssql
 ---
 
 # New Hire
