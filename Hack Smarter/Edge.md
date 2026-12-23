@@ -1,5 +1,5 @@
 ---
-description: A Windows Box
+description: A Easy rated Windows Box
 coverY: 0
 layout:
   width: default
@@ -650,3 +650,5 @@ Info: Connection successful
 *Evil-WinRM* PS C:\Users\svc_vdi_mgmt> type C:\Users\Administrator\Desktop\root.txt
 <REDACTED>
 ```
+
+<figure><img src="../.gitbook/assets/image (25).png" alt=""><figcaption></figcaption></figure>
