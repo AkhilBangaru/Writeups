@@ -1,7 +1,7 @@
 ---
 description: A Easy rated Windows Box
 cover: ../.gitbook/assets/image (24).png
-coverY: -62.56983240223464
+coverY: -4.469273743016764
 layout:
   width: default
   cover:
