@@ -64,3 +64,15 @@
 - tag: dcsync
   label: DcSync
   color: blue
+- tag: keepass
+  label: keepass
+  color: cyan
+- tag: godpotato
+  label: GodPotato
+  color: pink
+- tag: mssql
+  label: Mssql
+  color: green
+- tag: ntlmreayx
+  label: ntlmreayx
+  color: yellow
