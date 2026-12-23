@@ -11,6 +11,7 @@
   * [Welcome](<Hack Smarter/Welcome.md>)
   * [Pivot Smarter](<Hack Smarter/Pivot Smarter.md>)
   * [Messenger](<Hack Smarter/Messenger.md>)
+  * [New Hire](<Hack Smarter/New Hire.md>)
 * [Tryhackme](tryhackme/README.md)
   * [Creative](tryhackme/creative/README.md)
     * [Creative](Tryhackme/Creative/Creative.md)
