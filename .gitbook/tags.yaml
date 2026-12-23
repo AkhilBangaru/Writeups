@@ -76,3 +76,12 @@
 - tag: ntlmreayx
   label: ntlmreayx
   color: yellow
+- tag: windows
+  label: Windows
+  color: cyan
+- tag: edge
+  label: Edge
+  color: green
+- tag: kiosk
+  label: Kiosk
+  color: violet
