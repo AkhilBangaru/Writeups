@@ -1,6 +1,7 @@
 ---
 description: A Easy rated Windows Box
-coverY: 0
+cover: ../.gitbook/assets/image (24).png
+coverY: -62.56983240223464
 layout:
   width: default
   cover:
@@ -621,7 +622,7 @@ RDP         10.1.119.34     3389   VANTARAOPS       [+] VantaraOps\svc_vdi:V@nta
 
 ![tying cmd in the top bar of explore](<../.gitbook/assets/image 6 (7).png>)
 
-* Here in the top bar i typed `cmd` which opened me a `command prompt window`
+* Here in the top bar i typed `cmd` which opened me a `command prompt window` .
 
 ![spawing a cmd prompt window](<../.gitbook/assets/image 7 (5).png>)
 
