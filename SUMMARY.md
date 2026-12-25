@@ -13,6 +13,7 @@
   * [Messenger](<Hack Smarter/Messenger.md>)
   * [New Hire](<Hack Smarter/New Hire.md>)
   * [Edge](<Hack Smarter/Edge.md>)
+  * [Triathlon](<Hack Smarter/Triathlon.md>)
 * [Tryhackme](tryhackme/README.md)
   * [Creative](tryhackme/creative/README.md)
     * [Creative](Tryhackme/Creative/Creative.md)
