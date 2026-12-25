@@ -85,3 +85,12 @@
 - tag: kiosk
   label: Kiosk
   color: violet
+- tag: blind-kerberoasting
+  label: Blind Kerberoasting
+  color: cyan
+- tag: esc-7
+  label: Esc - 7
+  color: yellow
+- tag: golden-cerificate
+  label: Golden Cerificate
+  color: blue
