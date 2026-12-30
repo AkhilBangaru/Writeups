@@ -7,6 +7,7 @@ tags:
   - generic-all
   - generic-write
   - ntlm-coercion
+  - insane
 ---
 
 # Reset

@@ -100,3 +100,6 @@
 - tag: ntlm-coercion
   label: Ntlm Coercion
   color: blue
+- tag: insane
+  label: Insane
+  color: pink
