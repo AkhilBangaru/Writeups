@@ -800,7 +800,7 @@ CRUZ\_HALL has GenericWrite permissions over DARLA\_WINTERS
 * Since we have `constrained delegation` with the user `DARLA_WINTERS` we can `impersonate` administrator over the service `cifs/HayStack.thm.corp`
 
 {% hint style="info" %}
-Never use the first field as the spn name `cifs/HayStack.thm.corp/thm.corp` this is wrong and gives errors in ccache and in wmiexec etc;
+Never use the first field from bloodhound description as the spn name `cifs/HayStack.thm.corp/thm.corp` this is wrong and gives errors in ccache and in wmiexec etc;
 {% endhint %}
 
 ```
