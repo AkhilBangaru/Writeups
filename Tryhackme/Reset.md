@@ -454,6 +454,8 @@ Stopped: Wed Dec 30 23:30:26 2026
 
 ### User.txt
 
+{% embed url="https://github.com/NTHSec/nxcspray" %}
+
 * I ran `nxcspray` with the creds of `automate`
 
 ```
@@ -687,8 +689,6 @@ Hardware.Mon.#01.: Temp: 55c Util: 34% Core:1882MHz Mem:12001MHz Bus:8x5
 Started: Wed Dec 30 22:36:07 2026
 Stopped: Wed Dec 30 22:36:08 2026
 ```
-
-{% embed url="https://github.com/NTHSec/nxcspray" %}
 
 * I used `nxcspray` to enumerate services with the `creds` of `TABATHA_BRITT`
 
