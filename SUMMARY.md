@@ -27,3 +27,4 @@
     * [Lunizz CTF](<Tryhackme/Lunizz-CTF/Lunizz CTF 2f954bc98bbf80bab675fc3ea9c26bcb.md>)
   * [Vulnnet\_Active](tryhackme/vulnnet_active/README.md)
     * [VulnNet Active](<Tryhackme/Vulnnet_Active/VulnNet Active.md>)
+  * [Reset](Tryhackme/Reset.md)
