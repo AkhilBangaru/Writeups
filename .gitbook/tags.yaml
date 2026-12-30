@@ -94,3 +94,9 @@
 - tag: golden-cerificate
   label: Golden Cerificate
   color: blue
+- tag: constrained-delegation
+  label: Constrained Delegation
+  color: cyan
+- tag: ntlm-coercion
+  label: Ntlm Coercion
+  color: blue
