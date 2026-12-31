@@ -1,20 +1,24 @@
-# Powerview
+---
+description: Notes on PowerView
+---
 
-- First import the `powerview` module
+# PowerView
 
-[PowerSploit/Recon at master · PowerShellMafia/PowerSploit](https://github.com/PowerShellMafia/PowerSploit/tree/master/Recon)
+* First import the `powerview` module
+
+{% embed url="https://github.com/PowerShellMafia/PowerSploit/tree/master/Recon" %}
 
 ```
 import-module .\PowerView.ps1
 ```
 
-# **Misc Functions**
+## **Misc Functions**
 
 `Get-DomainPolicy` shows settings from the domain’s policy, often the **Default Domain Policy**.
 
-- `SystemAccess`: password rules and account lockout settings.
-- `KerberosPolicy`: Kerberos ticket lifetime and renewal settings.
-- `RegistryValues`: related policy registry settings.
+* `SystemAccess`: password rules and account lockout settings.
+* `KerberosPolicy`: Kerberos ticket lifetime and renewal settings.
+* `RegistryValues`: related policy registry settings.
 
 ```
 PS C:\Tools> Get-DomainPolicy
@@ -73,8 +77,8 @@ NORMAL_ACCOUNT                 512
 DONT_EXPIRE_PASSWORD           65536
 ```
 
-- Add `-ShowAll` to also list common flags that are off
-- `+` marks the ones that are set.
+* Add `-ShowAll` to also list common flags that are off
+* `+` marks the ones that are set.
 
 ```
 PS C:\Tools> Get-DomainUser harry.jones  | ConvertFrom-UACValue -showall        Name                           Value                                    
@@ -109,7 +113,7 @@ PARTIAL_SECRETS_ACCOUNT        67108864
 Add-RemoteConnection -Path '\\WS01\C$' -Credential $cred
 ```
 
-- How to create `$cred`
+* How to create `$cred`
 
 ```
 $username = Read-Host "Username"
@@ -137,29 +141,29 @@ Invoke-RevertToSelf
 
 `Get-DomainSPNTicket` requests Kerberos service tickets for accounts with SPNs and formats them as hashes.
 
-- For all domain users with an SPN, output tickets in Hashcat format:
+* For all domain users with an SPN, output tickets in Hashcat format:
 
 ```
 Get-DomainUser -SPN | Get-DomainSPNTicket -OutputFormat Hashcat
 ```
 
-- For one specific SPN:
+* For one specific SPN:
 
 ```
 Get-DomainSPNTicket -SPN 'HTTP/server.domain.local' -OutputFormat Hashcat
 ```
 
-- `-OutputFormat` can be `Hashcat` or `John`.
+* `-OutputFormat` can be `Hashcat` or `John`.
 
 `Invoke-Kerberoast` is used request tickets for accounts with SPNs in the current domain.
 
-- To request tickets for accounts with SPNs in the current domain and format the results for Hashcat:
+* To request tickets for accounts with SPNs in the current domain and format the results for Hashcat:
 
 ```
 Invoke-Kerberoast -OutputFormat Hashcat
 ```
 
-- To save the output to a file:
+* To save the output to a file:
 
 ```
 Invoke-Kerberoast -OutputFormat Hashcat | Out-File .\kerberoast.txt
@@ -217,7 +221,7 @@ IdentitySID       : S-1-3-0
 AccessControlType : Allow
 ```
 
-# **Domain/LDAP Functions**
+## **Domain/LDAP Functions**
 
 `Get-DomainDNSZone` lists DNS zones stored in Active Directory for the current domain. It shows the zones, not all the records inside them.
 
@@ -456,7 +460,7 @@ Name                    : INLANEFREIGHT.LOCAL
 Get-DomainController
 ```
 
-- To query a different domain, specify it with `-Domain`, for example:
+* To query a different domain, specify it with `-Domain`, for example:
 
 ```
 Get-DomainController -Domain 'INLANEFREIGHT.LOCAL'
@@ -509,7 +513,7 @@ NamingRoleOwner       : DC01.INLANEFREIGHT.LOCAL
 Get-ForestDomain
 ```
 
-- For your forest, you’d expect domains such as `INLANEFREIGHT.LOCAL` and `LOGISTICS.INLANEFREIGHT.LOCAL`.
+* For your forest, you’d expect domains such as `INLANEFREIGHT.LOCAL` and `LOGISTICS.INLANEFREIGHT.LOCAL`.
 
 ```
 PS C:\Tools> Get-ForestDomain
@@ -539,7 +543,7 @@ Name                    : LOGISTICS.INLANEFREIGHT.LOCAL
 
 `Get-ForestGlobalCatalog` lists the domain controllers that host a Global Catalog for the current forest. A Global Catalog helps search directory information across the forest’s domains.
 
-- A Global Catalog (GC) is a domain controller that can help search directory information across the forest’s domains. `Get-ForestGlobalCatalog` tells you which domain controllers have that role.
+* A Global Catalog (GC) is a domain controller that can help search directory information across the forest’s domains. `Get-ForestGlobalCatalog` tells you which domain controllers have that role.
 
 ```
 Get-ForestGlobalCatalog
@@ -604,20 +608,20 @@ New-DomainUser -SamAccountName 'labuser' -AccountPassword $password
 
 `Set-DomainUserPassword` resets an Active Directory user’s password. You specify the target with `-Identity` and the new password as a `SecureString` with `-AccountPassword`. It changes the account, so you need the appropriate permissions.
 
-- To reset a user’s password, enter the new password securely, then pass the username and password to the function:
+* To reset a user’s password, enter the new password securely, then pass the username and password to the function:
 
 ```
 $newPassword = Read-Host "New password" -AsSecureString
 Set-DomainUserPassword -Identity 'labuser' -AccountPassword $newPassword
 ```
 
-- This changes `labuser`’s domain password and requires the right permissions.
+* This changes `labuser`’s domain password and requires the right permissions.
 
 `Get-DomainUserEvent` reads **logon events from a computer’s Security log**. By default, it checks the local computer for the past day and looks for:
 
-- **4624** — successful logon
-- **4648** — logon using explicitly supplied credentials
-- So despite “Domain” in the name, running it with no options doesn’t automatically search every computer in the domain.
+* **4624** — successful logon
+* **4648** — logon using explicitly supplied credentials
+* So despite “Domain” in the name, running it with no options doesn’t automatically search every computer in the domain.
 
 ```
 Get-WinEvent -ComputerName 'DC01.INLANEFREIGHT.LOCAL' -LogName Security -MaxEvents 1
@@ -641,8 +645,8 @@ Get-DomainComputer -Identity 'WS01'
 Get-DomainObject
 ```
 
-- You can narrow it with filters such as `-Identity` or `-LDAPFilter`.
-- Example: list organizational units in the current domain:
+* You can narrow it with filters such as `-Identity` or `-LDAPFilter`.
+* Example: list organizational units in the current domain:
 
 ```
 Get-DomainObject -LDAPFilter '(objectClass=organizationalUnit)'
@@ -660,7 +664,7 @@ Set-DomainObject -Identity 'labuser' -Set @{description='Lab account'}
 Get-DomainObjectAcl -Identity 'htb-student' -ResolveGUIDs
 ```
 
-- `-ResolveGUIDs` asks PowerView to display readable permission names where it can. The command only reads the ACL; it doesn’t change it.
+* `-ResolveGUIDs` asks PowerView to display readable permission names where it can. The command only reads the ACL; it doesn’t change it.
 
 `Add-DomainObjectAcl` adds a permission entry to an Active Directory object’s ACL. It changes the directory, so it needs permission to modify that object’s ACL.
 
@@ -670,7 +674,7 @@ The command’s general shape is:
 Add-DomainObjectAcl -TargetIdentity '<object>' -PrincipalIdentity '<account>' -Rights '<right>'
 ```
 
-- `TargetIdentity` is the object receiving the ACL change; `PrincipalIdentity` is the user or group receiving the permission; `Rights` specifies what permission to add.
+* `TargetIdentity` is the object receiving the ACL change; `PrincipalIdentity` is the user or group receiving the permission; `Rights` specifies what permission to add.
 
 `Find-InterestingDomainAcl` searches Active Directory object permissions for potentially noteworthy access granted to non-built-in accounts. It’s a read-only check.
 
@@ -678,7 +682,7 @@ Add-DomainObjectAcl -TargetIdentity '<object>' -PrincipalIdentity '<account>' -R
 Find-InterestingDomainAcl -ResolveGUIDs
 ```
 
-- `-ResolveGUIDs` makes permission names easier to read where PowerView can translate them. A result needs follow-up review; it doesn’t automatically mean there’s a security issue.
+* `-ResolveGUIDs` makes permission names easier to read where PowerView can translate them. A result needs follow-up review; it doesn’t automatically mean there’s a security issue.
 
 `Get-DomainOU` lists Organizational Units (OUs) in the current domain. OUs are containers that can hold users, groups, and computers.
 
@@ -734,7 +738,7 @@ Get-DomainGroup
 Get-DomainGroup -Identity 'Domain Admins'
 ```
 
-- That asks for the `Domain Admins` group.
+* That asks for the `Domain Admins` group.
 
 `New-DomainGroup` creates a new group in Active Directory. It changes the domain and requires permission to create groups. For example:
 
@@ -748,7 +752,7 @@ New-DomainGroup -SamAccountName 'LabGroup'
 Get-DomainManagedSecurityGroup
 ```
 
-- A manager being listed doesn’t automatically mean they can change the group’s membership; check the group’s permissions to confirm.
+* A manager being listed doesn’t automatically mean they can change the group’s membership; check the group’s permissions to confirm.
 
 `Get-DomainGroupMember` lists the users and groups inside a specified AD group.
 
@@ -756,7 +760,7 @@ Get-DomainManagedSecurityGroup
 Get-DomainGroupMember -Identity 'Domain Admins'
 ```
 
-- Add `-Recurse` to also show members nested inside other groups.
+* Add `-Recurse` to also show members nested inside other groups.
 
 The command name is `Add-DomainGroupMember`. It adds a user or group to an existing AD group:
 
@@ -764,9 +768,9 @@ The command name is `Add-DomainGroupMember`. It adds a user or group to an exist
 Add-DomainGroupMember -Identity 'LabGroup' -Members 'labuser'
 ```
 
-- This changes group membership, so it requires permission to modify that group.
+* This changes group membership, so it requires permission to modify that group.
 
-`Get-DomainFileServer` finds servers that are likely used for file storage. It checks user home-directory, logon-script, and profile paths for server names. [PowerSploit](https://powersploit.readthedocs.io/en/latest/Recon/Get-DomainFileServer/?utm_source=chatgpt.com)
+`Get-DomainFileServer` finds servers that are likely used for file storage. It checks user home-directory, logon-script, and profile paths for server names.
 
 ```
 Get-DomainFileServer
@@ -778,7 +782,7 @@ Get-DomainFileServer
 Get-DomainDFSShare
 ```
 
-# **GPO Functions**
+## **GPO Functions**
 
 `Get-DomainGPO` lists Group Policy Objects (GPOs) in the current domain. GPOs hold settings that can apply to users or computers.
 
@@ -802,14 +806,14 @@ Get-DomainGPOLocalGroup
 Get-DomainGPOLocalGroup
 ```
 
-- Example: check which computers GPOs place `htb-student` in the local Administrators group, then show the key fields:
+* Example: check which computers GPOs place `htb-student` in the local Administrators group, then show the key fields:
 
 ```
 Get-DomainGPOUserLocalGroupMapping -Identity 'htb-student' -LocalGroup Administrators |
     Select-Object ObjectName, GPODisplayName, ContainerName, ComputerName
 ```
 
-- Illustrative output:
+* Illustrative output:
 
 ```
 ObjectName      : htb-student
@@ -818,7 +822,7 @@ ContainerName   : OU=Workstations,DC=INLANEFREIGHT,DC=LOCAL
 ComputerName    : {WS01, WS02}
 ```
 
-- This would indicate that the GPO `Workstation Admins` maps the account to the local Administrators group on those computers. The example output is made up; your results depend on the domain’s GPOs.
+* This would indicate that the GPO `Workstation Admins` maps the account to the local Administrators group on those computers. The example output is made up; your results depend on the domain’s GPOs.
 
 `Get-DomainGPOComputerLocalGroupMapping` works from the **computer side**: it shows which domain users or groups GPOs place in a computer’s local group, such as Administrators.
 
@@ -826,7 +830,7 @@ ComputerName    : {WS01, WS02}
 Get-DomainGPOComputerLocalGroupMapping -ComputerIdentity 'DC01.INLANEFREIGHT.LOCAL'
 ```
 
-- It’s the reverse of the user mapping command: that one asks where a user gets local-group membership; this one asks who gets it on a computer.
+* It’s the reverse of the user mapping command: that one asks where a user gets local-group membership; this one asks who gets it on a computer.
 
 `Get-DomainPolicy` reads policy settings for the current domain, including password and account-lockout rules under `SystemAccess` and Kerberos ticket settings under `KerberosPolicy`.
 
@@ -847,7 +851,7 @@ GPOName        : {31B2F340-016D-11D2-945F-00C04FB984F9}
 GPODisplayName : Default Domain Policy
 ```
 
-# **Computer Enumeration Functions**
+## **Computer Enumeration Functions**
 
 `Get-NetLocalGroup` lists **local groups** on a computer. These are groups stored on that machine, such as its local `Administrators` group, not domain groups.
 
@@ -867,7 +871,7 @@ Get-NetLocalGroupMember -ComputerName 'WS01' -GroupName 'Administrators'
 Get-NetShare -ComputerName 'WS01'
 ```
 
-- It queries `WS01`; without `-ComputerName`, it checks the local computer.
+* It queries `WS01`; without `-ComputerName`, it checks the local computer.
 
 `Get-NetLoggedon` lists users currently logged on to a computer. It can check the local machine or a remote one:
 
@@ -875,7 +879,7 @@ Get-NetShare -ComputerName 'WS01'
 Get-NetLoggedon -ComputerName 'WS01'
 ```
 
-- Remote results depend on your permissions and the target’s settings.
+* Remote results depend on your permissions and the target’s settings.
 
 `Get-NetSession` shows network sessions connected to a computer, often users accessing its shared folders over SMB. That differs from `Get-NetLoggedon`, which checks who is logged on at the computer.
 
@@ -889,7 +893,7 @@ Get-NetSession -ComputerName 'WS01'
 Get-RegLoggedOn -ComputerName 'WS01'
 ```
 
-- It returns the user name and SID when it can read that computer’s registry.
+* It returns the user name and SID when it can read that computer’s registry.
 
 `Get-NetRDPSession` checks a computer for Remote Desktop sessions and their user details.
 
@@ -911,7 +915,7 @@ Test-AdminAccess -ComputerName 'WS01'
 Get-WMIRegProxy -ComputerName 'WS01'
 ```
 
-- The output can include the proxy server and auto-configuration URL.
+* The output can include the proxy server and auto-configuration URL.
 
 `Get-WMIRegLastLoggedOn` reads the registry to find the **last account that logged on** to a computer. This is different from checking who is logged on right now.
 
@@ -919,7 +923,7 @@ Get-WMIRegProxy -ComputerName 'WS01'
 Get-WMIRegLastLoggedOn -ComputerName 'WS01'
 ```
 
-- It requires administrative rights to query the target.
+* It requires administrative rights to query the target.
 
 `Get-WMIRegCachedRDPConnection` reads the registry for **saved outgoing Remote Desktop connections** from a computer. It can show which user profile had a connection saved and the target computer; it doesn’t mean that RDP session is active now.
 
@@ -927,7 +931,7 @@ Get-WMIRegLastLoggedOn -ComputerName 'WS01'
 Get-WMIRegCachedRDPConnection -ComputerName 'WS01'
 ```
 
-- Querying a remote computer requires administrative rights.
+* Querying a remote computer requires administrative rights.
 
 `Get-WMIRegMountedDrive` reads the registry for network drives saved or mapped for user profiles on a computer.
 
@@ -935,7 +939,7 @@ Get-WMIRegCachedRDPConnection -ComputerName 'WS01'
 Get-WMIRegMountedDrive -ComputerName 'WS01'
 ```
 
-- It reports drive letters and their network paths, if found.
+* It reports drive letters and their network paths, if found.
 
 `Get-WMIProcess` lists running processes on a computer, including details such as process name and owner.
 
@@ -943,7 +947,7 @@ Get-WMIRegMountedDrive -ComputerName 'WS01'
 Get-WMIProcess -ComputerName 'WS01'
 ```
 
-- Without `-ComputerName`, it checks the local computer.
+* Without `-ComputerName`, it checks the local computer.
 
 `Find-InterestingFile` searches a folder or network share and its subfolders for filenames matching keywords such as `pass`, `secret`, or `admin`.
 
@@ -951,29 +955,29 @@ Get-WMIProcess -ComputerName 'WS01'
 Find-InterestingFile -Path '\\WS01\Share'
 ```
 
-- By default, it searches for a built-in set of keywords.
+* By default, it searches for a built-in set of keywords.
 
-# **Threaded 'Meta'-Functions**
+## **Threaded 'Meta'-Functions**
 
 `Find-DomainUserLocation` searches computers for active sessions belonging to a target user or group. By default, it looks for members of **Domain Admins**, so it may take a while.
 
-- To look for one user instead:
+* To look for one user instead:
 
 ```
 Find-DomainUserLocation -UserIdentity 'htb-student'
 ```
 
-- It reports computers where it finds a matching session.
+* It reports computers where it finds a matching session.
 
 `Find-DomainProcess` searches domain computers for running processes that match a target user or process name. By default, it looks for processes run by members of **Domain Admins**.
 
-- For example, to search for `notepad.exe`:
+* For example, to search for `notepad.exe`:
 
 ```
 Find-DomainProcess -ProcessName 'notepad.exe'
 ```
 
-- It uses WMI to query computers, so access and permissions can affect which results it finds.
+* It uses WMI to query computers, so access and permissions can affect which results it finds.
 
 `Find-DomainUserEvent` searches domain controllers’ Security logs for logon events and filters for selected users. Without a specific target, PowerView defaults to looking for **Domain Admins**.
 
@@ -981,7 +985,7 @@ Find-DomainProcess -ProcessName 'notepad.exe'
 Find-DomainUserEvent -UserIdentity 'htb-student'
 ```
 
-- It relies on access to the domain controllers’ Security logs, so it may return errors if your account can’t read them.
+* It relies on access to the domain controllers’ Security logs, so it may return errors if your account can’t read them.
 
 `Find-DomainShare` searches domain computers and lists the shares they expose. Add `-CheckShareAccess` to show only shares your current account can read.
 
@@ -989,7 +993,7 @@ Find-DomainUserEvent -UserIdentity 'htb-student'
 Find-DomainShare -CheckShareAccess
 ```
 
-- It queries computers across the domain, so results depend on which hosts are reachable.
+* It queries computers across the domain, so results depend on which hosts are reachable.
 
 The command is spelled `Find-InterestingDomainShareFile`. It searches readable shares across the domain for files whose names match patterns.
 
@@ -997,7 +1001,7 @@ The command is spelled `Find-InterestingDomainShareFile`. It searches readable s
 Find-InterestingDomainShareFile -Include '*.txt', '*.config'
 ```
 
-- This example looks for `.txt` and `.config` files.
+* This example looks for `.txt` and `.config` files.
 
 `Find-LocalAdminAccess` checks domain computers to find where your current account has local administrator access.
 
@@ -1005,19 +1009,19 @@ Find-InterestingDomainShareFile -Include '*.txt', '*.config'
 Find-LocalAdminAccess
 ```
 
-- It returns the computers where the check succeeds.
+* It returns the computers where the check succeeds.
 
 `Find-DomainLocalGroupMember` checks computers in the domain and lists members of a local group. By default, it checks each computer’s local `Administrators` group.
 
-- To check that group on one computer:
+* To check that group on one computer:
 
 ```
 Find-DomainLocalGroupMember -ComputerName 'WS01' -GroupName 'Administrators'
 ```
 
-- It may not be able to read membership on computers where your account lacks access.
+* It may not be able to read membership on computers where your account lacks access.
 
-# **Domain Trust Functions**
+## **Domain Trust Functions**
 
 `Get-DomainTrust` lists trust relationships for the current domain, including the trusted domain and trust details.
 
@@ -1045,7 +1049,7 @@ WhenCreated     : 7/28/2020 4:46:40 PM
 WhenChanged     : 2/3/2022 9:26:18 PM
 ```
 
-- To query another domain, use `-Domain 'domain.local'`.
+* To query another domain, use `-Domain 'domain.local'`.
 
 `Get-ForestTrust` lists trust relationships between the current forest and other forests or domains. It helps show where authentication or access may cross forest boundaries.
 
@@ -1071,7 +1075,7 @@ TrustDirection           : Bidirectional
 Get-DomainForeignUser -Domain 'INLANEFREIGHT.LOCAL'
 ```
 
-- This checks `INLANEFREIGHT.LOCAL` for those cross-domain memberships.
+* This checks `INLANEFREIGHT.LOCAL` for those cross-domain memberships.
 
 `Get-DomainForeignGroupMember` finds groups in the current domain that contain users or groups from another domain. It’s the reverse view of `Get-DomainForeignUser`.
 
