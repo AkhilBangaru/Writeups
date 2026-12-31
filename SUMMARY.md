@@ -28,5 +28,5 @@
   * [Vulnnet\_Active](tryhackme/vulnnet_active/README.md)
     * [VulnNet Active](<Tryhackme/Vulnnet_Active/VulnNet Active.md>)
   * [Reset](Tryhackme/Reset.md)
-* [ActiveDirectory](Active Directory/README.md)
+* [Active Directory](Active%20Directory/README.md)
   * [PowerView](<Active Directory/PowerView.md>)
